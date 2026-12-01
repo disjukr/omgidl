@@ -1,0 +1,51 @@
+[tools]
+rust = { version = "1.95.0", targets = "wasm32-unknown-unknown", components = "rustfmt,clippy" }
+node = "26.14.0"
+pnpm = "12.25.1"
+"aqua:wasm-bindgen/wasm-pack" = "0.15.1"
+
+[tasks.deps]
+description = "Install locked JavaScript dependencies"
+run = "pnpm install --frozen-lockfile"
+sources = ["package.json", "bindings/js/package.json", "editors/vscode/package.json", "pnpm-workspace.yaml", "pnpm-lock.yaml"]
+outputs = ["node_modules/.modules.yaml"]
+
+[tasks.schema]
+description = "Generate the configuration schema and its validator from TypeSpec"
+depends = ["deps"]
+run = "node spec/build.mjs"
+
+[tasks.wasm]
+description = "Build ES module bindings and WebAssembly"
+run = "wasm-pack build crates/omgidl-wasm --target web --out-dir ../../bindings/js/pkg --release --no-opt --no-pack --no-gitignore --locked"
+
+[tasks.build]
+description = "Bundle the desktop and web VS Code extension"
+depends = ["schema", "wasm"]
+run = "node scripts/build-extension.mjs"
+
+[tasks.test]
+description = "Test Rust, WASM bindings, configuration and TextMate scopes"
+depends = ["build"]
+run = ["cargo test --workspace --locked", "node --test spec/*.test.mjs editors/vscode/syntaxes/*.test.mjs bindings/js/*.test.mjs"]
+
+[tasks."test:web"]
+description = "Run the editor integration tests in VS Code for the Web using Chromium"
+depends = ["build"]
+run = "node scripts/test-web.mjs"
+
+[tasks.package]
+description = "Build an installable VSIX"
+depends = ["build"]
+dir = "editors/vscode"
+run = "node ../../node_modules/@vscode/vsce/vsce package --no-dependencies --allow-missing-repository --skip-license -o ../../vscode-omgidl.vsix"
+
+[tasks."package:js"]
+description = "Pack the JavaScript bindings and WASM into an npm tarball"
+depends = ["wasm"]
+run = "pnpm --dir bindings/js pack --pack-destination ../.."
+
+[tasks.check]
+description = "Check Rust formatting, Clippy and TypeSpec schema drift"
+depends = ["deps"]
+run = ["cargo fmt --all --check", "cargo clippy --workspace --all-targets --locked -- -D warnings", "node spec/build.mjs --check"]

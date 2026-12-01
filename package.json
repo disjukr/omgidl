@@ -1,0 +1,22 @@
+{
+  "name": "omgidl-workspace",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@typespec/compiler": "1.18.0",
+    "@typespec/json-schema": "1.18.0",
+    "@vscode/test-web": "0.0.81",
+    "@vscode/vsce": "4.1.1",
+    "ajv": "8.20.0",
+    "esbuild": "0.28.2",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.4.0"
+  },
+  "packageManager": "pnpm@12.25.1"
+}

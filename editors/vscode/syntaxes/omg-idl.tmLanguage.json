@@ -1,0 +1,618 @@
+{
+  "name": "OMG IDL",
+  "scopeName": "source.omg-idl",
+  "fileTypes": [
+    "idl"
+  ],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#preprocessor" },
+    { "include": "#annotations" },
+    { "include": "#literals" },
+    { "include": "#declarations" },
+    { "include": "#keywords" },
+    { "include": "#names" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.omg-idl",
+          "begin": "(/\\*)",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.comment.begin.omg-idl" }
+          },
+          "end": "(\\*/)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.comment.end.omg-idl" }
+          }
+        },
+        {
+          "name": "comment.line.double-slash.omg-idl",
+          "begin": "(//)",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.comment.omg-idl" }
+          },
+          "end": "(?<!\\\\)(?=\\n)",
+          "patterns": [
+            { "include": "#continuation" }
+          ]
+        }
+      ]
+    },
+    "continuation": {
+      "match": "\\\\$",
+      "name": "constant.character.escape.line-continuation.omg-idl"
+    },
+    "preprocessor": {
+      "patterns": [
+        {
+          "name": "meta.preprocessor.include.omg-idl",
+          "begin": "^[ \\t]*(#)[ \\t]*(include)\\b",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.directive.omg-idl" },
+            "2": { "name": "keyword.control.directive.omg-idl" }
+          },
+          "end": "(?<!\\\\)(?=\\n)",
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#continuation" },
+            {
+              "match": "(<)[^>\\n]*(>)",
+              "name": "string.quoted.other.lt-gt.include.omg-idl",
+              "captures": {
+                "1": { "name": "punctuation.definition.string.begin.omg-idl" },
+                "2": { "name": "punctuation.definition.string.end.omg-idl" }
+              }
+            },
+            {
+              "match": "(\")[^\"\\n]*(\")",
+              "name": "string.quoted.double.include.omg-idl",
+              "captures": {
+                "1": { "name": "punctuation.definition.string.begin.omg-idl" },
+                "2": { "name": "punctuation.definition.string.end.omg-idl" }
+              }
+            },
+            { "include": "#pp-body" }
+          ]
+        },
+        {
+          "name": "meta.preprocessor.macro.omg-idl",
+          "begin": "^[ \\t]*(#)[ \\t]*(define)\\b[ \\t]+([A-Za-z_][A-Za-z0-9_]*)",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.directive.omg-idl" },
+            "2": { "name": "keyword.control.directive.omg-idl" },
+            "3": { "name": "entity.name.function.preprocessor.omg-idl" }
+          },
+          "end": "(?<!\\\\)(?=\\n)",
+          "patterns": [
+            {
+              "name": "meta.parameters.macro.omg-idl",
+              "begin": "\\G(\\()",
+              "beginCaptures": {
+                "1": { "name": "punctuation.section.parameters.begin.omg-idl" }
+              },
+              "end": "(\\))|(?<!\\\\)(?=\\n)",
+              "endCaptures": {
+                "1": { "name": "punctuation.section.parameters.end.omg-idl" }
+              },
+              "patterns": [
+                { "include": "#comments" },
+                { "include": "#continuation" },
+                {
+                  "match": "\\b[A-Za-z_][A-Za-z0-9_]*",
+                  "name": "variable.parameter.preprocessor.omg-idl"
+                },
+                { "include": "#punctuation" }
+              ]
+            },
+            { "include": "#pp-body" }
+          ]
+        },
+        {
+          "name": "meta.preprocessor.conditional.omg-idl",
+          "begin": "^[ \\t]*(#)[ \\t]*(if|ifdef|ifndef|else|elif|endif)\\b",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.directive.omg-idl" },
+            "2": { "name": "keyword.control.directive.omg-idl" }
+          },
+          "end": "(?<!\\\\)(?=\\n)",
+          "patterns": [
+            { "include": "#pp-body" }
+          ]
+        },
+        {
+          "name": "meta.preprocessor.omg-idl",
+          "begin": "^[ \\t]*(#)[ \\t]*(pragma|undef|line|error|warning|define)\\b",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.directive.omg-idl" },
+            "2": { "name": "keyword.control.directive.omg-idl" }
+          },
+          "end": "(?<!\\\\)(?=\\n)",
+          "patterns": [
+            { "include": "#pp-body" }
+          ]
+        }
+      ]
+    },
+    "pp-body": {
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#continuation" },
+        { "include": "#literals" },
+        {
+          "match": "##?|\\bdefined\\b|&&|\\|\\||!=|==|<=|>=|!",
+          "name": "keyword.operator.preprocessor.omg-idl"
+        },
+        { "include": "#keywords" },
+        { "include": "#punctuation" },
+        {
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*",
+          "name": "variable.other.preprocessor.omg-idl"
+        }
+      ]
+    },
+    "annotations": {
+      "patterns": [
+        {
+          "name": "meta.declaration.annotation.omg-idl",
+          "begin": "(@)(annotation)\\b",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.annotation.omg-idl" },
+            "2": { "name": "storage.type.annotation.omg-idl" }
+          },
+          "end": "(\\b_?[A-Za-z][A-Za-z0-9_]*)|(?=[;{}])",
+          "endCaptures": {
+            "1": { "name": "entity.name.type.annotation.omg-idl" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#preprocessor" }
+          ]
+        },
+        {
+          "match": "(@)((?:::)?(?:_?[A-Za-z][A-Za-z0-9_]*::)*_?[A-Za-z][A-Za-z0-9_]*)",
+          "name": "meta.annotation.omg-idl",
+          "captures": {
+            "1": { "name": "punctuation.definition.annotation.omg-idl" },
+            "2": { "name": "entity.name.function.annotation.omg-idl" }
+          }
+        }
+      ]
+    },
+    "literals": {
+      "patterns": [
+        { "include": "#strings" },
+        { "include": "#numbers" },
+        {
+          "match": "\\b(?:TRUE|FALSE)\\b",
+          "name": "constant.language.boolean.omg-idl"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.omg-idl",
+          "begin": "(\\bL)?(\")",
+          "beginCaptures": {
+            "1": { "name": "storage.type.string.encoding.omg-idl" },
+            "2": { "name": "punctuation.definition.string.begin.omg-idl" }
+          },
+          "end": "(\")|(?<!\\\\)(?=\\n)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.string.end.omg-idl" }
+          },
+          "patterns": [
+            { "include": "#escapes" },
+            { "include": "#continuation" }
+          ]
+        },
+        {
+          "name": "string.quoted.single.omg-idl",
+          "begin": "(\\bL)?(')",
+          "beginCaptures": {
+            "1": { "name": "storage.type.string.encoding.omg-idl" },
+            "2": { "name": "punctuation.definition.string.begin.omg-idl" }
+          },
+          "end": "(')|(?<!\\\\)(?=\\n)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.string.end.omg-idl" }
+          },
+          "patterns": [
+            { "include": "#escapes" },
+            { "include": "#continuation" }
+          ]
+        }
+      ]
+    },
+    "escapes": {
+      "patterns": [
+        {
+          "match": "\\\\(?:[abfnrtv?'\"\\\\]|[0-7]{1,3}|x[0-9A-Fa-f]{1,2}|u[0-9A-Fa-f]{1,4})",
+          "name": "constant.character.escape.omg-idl"
+        },
+        {
+          "match": "\\\\[^\\n]",
+          "name": "invalid.illegal.escape.omg-idl"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "\\b0[xX][0-9a-fA-F]+\\b",
+          "name": "constant.numeric.hex.omg-idl"
+        },
+        {
+          "match": "(?<![\\w.])(?:\\d+(?:\\.\\d*)?|\\.\\d+)[dD]\\b",
+          "name": "constant.numeric.fixed.omg-idl"
+        },
+        {
+          "match": "(?<![\\w.])(?:(?:\\d+\\.\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?|\\d+[eE][+-]?\\d+)(?![\\w.])",
+          "name": "constant.numeric.float.omg-idl"
+        },
+        {
+          "match": "\\b0[0-7]+\\b",
+          "name": "constant.numeric.octal.omg-idl"
+        },
+        {
+          "match": "\\b(?:0|[1-9][0-9]*)\\b",
+          "name": "constant.numeric.integer.omg-idl"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        { "include": "#enum-declaration" },
+        { "include": "#record-declaration" },
+        {
+          "name": "meta.declaration.module.omg-idl",
+          "begin": "\\b(module)\\b",
+          "beginCaptures": {
+            "1": { "name": "storage.type.module.omg-idl" }
+          },
+          "end": "(\\b_?[A-Za-z][A-Za-z0-9_]*)|(?=[;{}])",
+          "endCaptures": {
+            "1": { "name": "entity.name.namespace.omg-idl" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#preprocessor" }
+          ]
+        },
+        {
+          "name": "meta.declaration.type.omg-idl",
+          "begin": "\\b(struct|interface|union|exception|valuetype|eventtype|component|connector|home|porttype|bitset|native|enum|bitmask)\\b",
+          "beginCaptures": {
+            "1": { "name": "storage.type.omg-idl" }
+          },
+          "end": "(\\b_?[A-Za-z][A-Za-z0-9_]*)|(?=[;{}])",
+          "endCaptures": {
+            "1": { "name": "entity.name.type.omg-idl" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#preprocessor" }
+          ]
+        },
+        {
+          "name": "meta.declaration.typedef.omg-idl",
+          "begin": "\\b(typedef)\\b",
+          "beginCaptures": {
+            "1": { "name": "storage.type.omg-idl" }
+          },
+          "end": "(?=[;}])",
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#preprocessor" },
+            { "include": "#annotations" },
+            { "include": "#template-arguments" },
+            { "include": "#enum-declaration" },
+            { "include": "#record-declaration" },
+            { "include": "#keywords" },
+            { "include": "#literals" },
+            {
+              "match": "\\b_?[A-Za-z][A-Za-z0-9_]*(?=\\s*[,;\\[])",
+              "name": "entity.name.type.alias.omg-idl"
+            },
+            { "include": "#names" },
+            { "include": "#punctuation" }
+          ]
+        },
+        {
+          "name": "meta.declaration.constant.omg-idl",
+          "begin": "\\b(const)\\b",
+          "beginCaptures": {
+            "1": { "name": "storage.type.omg-idl" }
+          },
+          "end": "(?=[=;}])",
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#preprocessor" },
+            { "include": "#annotations" },
+            { "include": "#template-arguments" },
+            { "include": "#enum-declaration" },
+            { "include": "#record-declaration" },
+            { "include": "#keywords" },
+            { "include": "#literals" },
+            {
+              "match": "\\b_?[A-Za-z][A-Za-z0-9_]*(?=\\s*=)",
+              "name": "variable.other.constant.omg-idl"
+            },
+            { "include": "#names" },
+            { "include": "#punctuation" }
+          ]
+        },
+        {
+          "name": "meta.declaration.attribute.omg-idl",
+          "begin": "\\b(attribute)\\b",
+          "beginCaptures": {
+            "1": { "name": "storage.type.omg-idl" }
+          },
+          "end": "(?=[;}]|\\b(?:getraises|setraises|raises)\\b)",
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#preprocessor" },
+            { "include": "#annotations" },
+            { "include": "#template-arguments" },
+            { "include": "#enum-declaration" },
+            { "include": "#record-declaration" },
+            { "include": "#keywords" },
+            { "include": "#literals" },
+            {
+              "match": "\\b_?[A-Za-z][A-Za-z0-9_]*(?=\\s*(?:[,;]|\\b(?:getraises|setraises|raises)\\b))",
+              "name": "variable.other.property.omg-idl"
+            },
+            { "include": "#names" },
+            { "include": "#punctuation" }
+          ]
+        },
+        {
+          "name": "meta.declaration.parameter.omg-idl",
+          "begin": "\\b(in|inout|out)\\b",
+          "beginCaptures": {
+            "1": { "name": "storage.modifier.omg-idl" }
+          },
+          "end": "(?=[,);}])",
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#preprocessor" },
+            { "include": "#annotations" },
+            { "include": "#template-arguments" },
+            { "include": "#enum-declaration" },
+            { "include": "#record-declaration" },
+            { "include": "#keywords" },
+            { "include": "#literals" },
+            {
+              "match": "\\b_?[A-Za-z][A-Za-z0-9_]*(?=\\s*[,\\)])",
+              "name": "variable.parameter.omg-idl"
+            },
+            { "include": "#names" },
+            { "include": "#punctuation" }
+          ]
+        }
+      ]
+    },
+    "enum-declaration": {
+      "name": "meta.declaration.enum.omg-idl",
+      "begin": "\\b(enum|bitmask)\\b",
+      "beginCaptures": {
+        "1": { "name": "storage.type.enum.omg-idl" }
+      },
+      "end": "(?<=\\})|(?=[;,<>}])",
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#preprocessor" },
+        {
+          "name": "meta.enum.body.omg-idl",
+          "begin": "(\\{)",
+          "beginCaptures": {
+            "1": { "name": "punctuation.section.block.begin.omg-idl" }
+          },
+          "end": "(\\})|(?=;)",
+          "endCaptures": {
+            "1": { "name": "punctuation.section.block.end.omg-idl" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#preprocessor" },
+            { "include": "#annotations" },
+            { "include": "#annotation-arguments" },
+            { "include": "#literals" },
+            { "include": "#punctuation" },
+            {
+              "match": "\\b_?[A-Za-z][A-Za-z0-9_]*",
+              "name": "variable.other.enummember.omg-idl"
+            }
+          ]
+        },
+        {
+          "match": "\\b_?[A-Za-z][A-Za-z0-9_]*",
+          "name": "entity.name.type.enum.omg-idl"
+        }
+      ]
+    },
+    "record-declaration": {
+      "name": "meta.declaration.type.omg-idl",
+      "begin": "\\b(struct|exception|bitset)\\b",
+      "beginCaptures": {
+        "1": { "name": "storage.type.omg-idl" }
+      },
+      "end": "(?<=\\})|(?=[;,<>}])",
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#preprocessor" },
+        {
+          "name": "meta.type.inheritance.omg-idl",
+          "begin": "(:(?!:))",
+          "beginCaptures": {
+            "1": { "name": "punctuation.separator.omg-idl" }
+          },
+          "end": "(?=[{;}])",
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#names" },
+            { "include": "#punctuation" }
+          ]
+        },
+        {
+          "name": "meta.type.body.omg-idl",
+          "begin": "(\\{)",
+          "beginCaptures": {
+            "1": { "name": "punctuation.section.block.begin.omg-idl" }
+          },
+          "end": "(\\})",
+          "endCaptures": {
+            "1": { "name": "punctuation.section.block.end.omg-idl" }
+          },
+          "patterns": [
+            { "include": "#comments" },
+            { "include": "#preprocessor" },
+            { "include": "#annotations" },
+            { "include": "#annotation-arguments" },
+            { "include": "#template-arguments" },
+            { "include": "#enum-declaration" },
+            { "include": "#record-declaration" },
+            { "include": "#keywords" },
+            { "include": "#literals" },
+            {
+              "match": "\\b_?[A-Za-z][A-Za-z0-9_]*(?=\\s*[,;\\[])",
+              "name": "variable.other.property.omg-idl"
+            },
+            { "include": "#names" },
+            { "include": "#punctuation" }
+          ]
+        },
+        {
+          "match": "\\b_?[A-Za-z][A-Za-z0-9_]*",
+          "name": "entity.name.type.omg-idl"
+        }
+      ]
+    },
+    "annotation-arguments": {
+      "name": "meta.group.omg-idl",
+      "begin": "(\\()",
+      "beginCaptures": {
+        "1": { "name": "punctuation.section.group.begin.omg-idl" }
+      },
+      "end": "(\\))|(?=[;}])",
+      "endCaptures": {
+        "1": { "name": "punctuation.section.group.end.omg-idl" }
+      },
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#annotation-arguments" },
+        { "include": "#literals" },
+        { "include": "#keywords" },
+        { "include": "#names" },
+        { "include": "#punctuation" }
+      ]
+    },
+    "template-arguments": {
+      "name": "meta.type.parameters.omg-idl",
+      "begin": "(<)",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.typeparameters.begin.omg-idl" }
+      },
+      "end": "(>)|(?=[;}])",
+      "endCaptures": {
+        "1": { "name": "punctuation.definition.typeparameters.end.omg-idl" }
+      },
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#annotations" },
+        { "include": "#template-arguments" },
+        { "include": "#keywords" },
+        { "include": "#literals" },
+        { "include": "#names" },
+        { "include": "#punctuation" }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(?:any|boolean|char|double|fixed|float|int8|int16|int32|int64|long|map|Object|octet|sequence|short|string|uint8|uint16|uint32|uint64|unsigned|ValueBase|void|wchar|wstring|bitfield)\\b",
+          "name": "storage.type.primitive.omg-idl"
+        },
+        {
+          "match": "\\b(?:struct|interface|union|exception|valuetype|eventtype|component|connector|home|porttype|bitset|native|module|enum|bitmask|typedef|const|alias|typename|attribute)\\b",
+          "name": "storage.type.omg-idl"
+        },
+        {
+          "match": "\\b(?:abstract|custom|local|oneway|in|out|inout|multiple|private|public|readonly|truncatable)\\b",
+          "name": "storage.modifier.omg-idl"
+        },
+        {
+          "match": "\\b(?:case|default|switch|import|raises|getraises|setraises|context|supports|manages|primarykey)\\b",
+          "name": "keyword.control.omg-idl"
+        },
+        {
+          "match": "\\b(?:consumes|emits|factory|finder|mirrorport|port|provides|publishes|typeid|typeprefix|uses)\\b",
+          "name": "keyword.other.omg-idl"
+        }
+      ]
+    },
+    "names": {
+      "patterns": [
+        {
+          "match": "\\b_?[A-Za-z][A-Za-z0-9_]*(?=\\s*::)",
+          "name": "entity.name.namespace.omg-idl"
+        },
+        {
+          "match": "\\b_?[A-Za-z][A-Za-z0-9_]*(?=\\s*\\()",
+          "name": "entity.name.function.omg-idl"
+        },
+        {
+          "match": "\\b_?[A-Za-z][A-Za-z0-9_]*",
+          "name": "variable.other.omg-idl"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "::",
+          "name": "punctuation.accessor.scope-resolution.omg-idl"
+        },
+        {
+          "match": "[,:]",
+          "name": "punctuation.separator.omg-idl"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.terminator.statement.omg-idl"
+        },
+        {
+          "match": "\\{",
+          "name": "punctuation.section.block.begin.omg-idl"
+        },
+        {
+          "match": "\\}",
+          "name": "punctuation.section.block.end.omg-idl"
+        },
+        {
+          "match": "\\(",
+          "name": "punctuation.section.group.begin.omg-idl"
+        },
+        {
+          "match": "\\)",
+          "name": "punctuation.section.group.end.omg-idl"
+        },
+        {
+          "match": "\\[",
+          "name": "punctuation.section.brackets.begin.omg-idl"
+        },
+        {
+          "match": "\\]",
+          "name": "punctuation.section.brackets.end.omg-idl"
+        },
+        {
+          "match": "<<|>>|[+*/%~=<>|&^\\-]",
+          "name": "keyword.operator.omg-idl"
+        }
+      ]
+    }
+  }
+}

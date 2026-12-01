@@ -1,0 +1,4 @@
+version: v1
+modules:
+  - path: api
+  - path: shared

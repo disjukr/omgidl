@@ -1,0 +1,11 @@
+#ifndef EXAMPLE_TYPES_IDL
+#define EXAMPLE_TYPES_IDL
+
+module Common {
+  struct Point {
+    double x;
+    double y;
+  };
+};
+
+#endif

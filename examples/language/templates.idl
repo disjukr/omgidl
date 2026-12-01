@@ -1,0 +1,16 @@
+#ifndef GALLERY_TEMPLATES
+#define GALLERY_TEMPLATES
+#include "contracts.idl"
+
+// Both import forms are shown here. This implementation loads files through #include.
+import "contracts.idl";
+import ::Samples;
+
+module BufferOf<typename T, const long N> { typedef sequence<T, N> Items; };
+module ReadingBuffer<typename T, const long N> { alias BufferOf<T, N> Storage; };
+module ReadingBuffer<::Samples::Reading, 8> Recent;
+module TypedPorts<interface I, valuetype V, eventtype E, struct S, union U,
+                  exception X, enum K, sequence Q, sequence<S> Records> {
+  typedef Records History;
+};
+#endif

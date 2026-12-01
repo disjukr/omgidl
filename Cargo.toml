@@ -1,0 +1,7 @@
+[workspace]
+members = ["crates/omgidl", "crates/omgidl-wasm"]
+resolver = "3"
+
+[profile.release]
+lto = true
+opt-level = "s"

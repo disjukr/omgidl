@@ -1,0 +1,8 @@
+/target/
+/node_modules/
+/bindings/js/pkg/
+/editors/vscode/dist/
+/.vscode-test-web/
+*.vsix
+.DS_Store
+/*.tgz

@@ -1,0 +1,7 @@
+#include <types.idl>
+
+module Shapes {
+  interface Canvas {
+    void draw(in Common::Point point);
+  };
+};

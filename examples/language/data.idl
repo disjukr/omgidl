@@ -1,0 +1,65 @@
+#ifndef GALLERY_DATA
+#define GALLERY_DATA
+
+module Samples {
+  const boolean Enabled = TRUE;
+  const boolean Disabled = FALSE;
+  const long Mask = ((0x20 | 07) ^ 2) & ~1;
+  const long Capacity = ((+8 << 2) >> 1) + 3 * 4 / 2 % 5 - (-1);
+  const float Ratio = .25E+1;
+  const double Decay = 1e-3;
+  const fixed Price = 12.50D;
+  /* Octal and hexadecimal escapes for the same character. */
+  const char OctalLetter = '\101';
+  const char HexLetter = '\x41';
+  const char Zero = '\0';
+  const string Quoted = "say \"hi\"";
+  const char Tab = '\t';
+  const wchar Letter = L'\u03bc';
+  const string Caption = "sensor\n" "ready";
+  const wstring WideCaption = L"\u03bc";
+
+  struct WireTypes {
+    short s; long l; long long ll;
+    unsigned short us; unsigned long ul; unsigned long long ull;
+    int8 i8; int16 i16; int32 i32; int64 i64;
+    uint8 u8; uint16 u16; uint32 u32; uint64 u64;
+    octet byteValue; long double precise;
+    any payload; Object reference; ValueBase valueRef;
+    string<32> title; wstring<32> description;
+    fixed<8, 2> cost; sequence<octet> bytes;
+  };
+
+  native DeviceHandle;
+  typedef map<string, sequence<uint16, Capacity>, 32> Channels;
+  typedef long Matrix[2][3], Row[3];
+
+  @annotation Unit { string value default "count"; };
+  @annotation Limits { long low; long high; };
+  @annotation Quality {
+    enum Level { BASIC, PRECISE };
+    typedef long Score;
+    const Score MaxScore = 10;
+    Level level default BASIC;
+  };
+  @annotation Archived {};
+  struct Reading;
+  struct Reading { @Unit("ms") @Limits(low = 0, high = 1000) long elapsed; };
+  @Archived @Quality(level = Quality::PRECISE) struct SavedReading : Reading { string _interface; };
+  typedef struct Coordinates { double x, y; } CoordinatePair;
+  struct Packet {
+    struct Header { long serial; } headerValue;
+    enum Status { OK, RETRY, FAILED } statusValue;
+  };
+  union Result;
+  union Result switch (Packet::Status) {
+    case Packet::OK: Reading sample;
+    case Packet::RETRY: case Packet::FAILED: string reason;
+    default: octet raw;
+  };
+  bitmask Flags { ready, @position(3) delayed };
+  bitset Frame { bitfield<3, uint8> priority; bitfield<1>; };
+  bitset ExtendedFrame : Frame { bitfield<4> channel; };
+};
+
+#endif

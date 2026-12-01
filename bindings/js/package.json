@@ -1,0 +1,10 @@
+{
+  "name": "omgidl",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./index.d.mts", "import": "./index.mjs" },
+    "./wasm": "./pkg/omgidl_wasm_bg.wasm"
+  },
+  "files": ["index.mjs", "index.d.mts", "pkg/*.js", "pkg/*.wasm", "pkg/*.d.ts"]
+}

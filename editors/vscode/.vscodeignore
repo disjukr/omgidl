@@ -1,0 +1,4 @@
+src/**
+test/**
+syntaxes/*.test.mjs
+dist/test.js

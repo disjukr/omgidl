@@ -1,0 +1,54 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "urn:omgidl:config:v1",
+    "type": "object",
+    "properties": {
+        "version": {
+            "type": "string",
+            "const": "v1",
+            "description": "Selects the configuration format."
+        },
+        "modules": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/Module"
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Module directories in include search order."
+        }
+    },
+    "required": [
+        "version",
+        "modules"
+    ],
+    "unevaluatedProperties": {
+        "not": {}
+    },
+    "description": "Configuration for one OMG IDL workspace folder.",
+    "$defs": {
+        "Module": {
+            "type": "object",
+            "properties": {
+                "path": {
+                    "$ref": "#/$defs/ModulePath"
+                }
+            },
+            "required": [
+                "path"
+            ],
+            "unevaluatedProperties": {
+                "not": {}
+            },
+            "description": "An include search root relative to the workspace folder."
+        },
+        "ModulePath": {
+            "type": "string",
+            "pattern": "^[^/:\\\\\\x00-\\x1f\\x7f]+(/[^/:\\\\\\x00-\\x1f\\x7f]+)*$",
+            "description": "A literal directory path. Use \".\" for the workspace directory itself.",
+            "not": {
+                "pattern": "(^|/)\\.\\.(/|$)|(^|/)\\./|/\\.$"
+            }
+        }
+    }
+}

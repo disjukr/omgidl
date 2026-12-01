@@ -1,0 +1,11 @@
+packages:
+  - bindings/js
+  - editors/vscode
+
+overrides:
+  '@vscode/vsce>minimatch': ^11.0.1
+
+allowBuilds:
+  '@playwright/browser-chromium': true
+  '@vscode/vsce-sign': true
+  esbuild: true

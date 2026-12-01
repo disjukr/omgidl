@@ -1,0 +1,27 @@
+{
+  "name": "vscode-omgidl",
+  "displayName": "OMG IDL",
+  "description": "Syntax highlighting, diagnostics, completion and go to definition for OMG Interface Definition Language.",
+  "publisher": "disjukr",
+  "icon": "assets/icon.png",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Programming Languages"],
+  "activationEvents": ["workspaceContains:omgidl.yaml", "onLanguage:yaml"],
+  "main": "./dist/extension.js",
+  "browser": "./dist/extension.js",
+  "capabilities": {
+    "virtualWorkspaces": { "supported": true },
+    "untrustedWorkspaces": { "supported": true }
+  },
+  "contributes": {
+    "languages": [{
+      "id": "omg-idl", "aliases": ["OMG IDL", "omg-idl"], "extensions": [".idl"],
+      "configuration": "./language-configuration.json"
+    }],
+    "grammars": [{
+      "language": "omg-idl", "scopeName": "source.omg-idl", "path": "./syntaxes/omg-idl.tmLanguage.json"
+    }],
+    "yamlValidation": [{ "fileMatch": "omgidl.yaml", "url": "./dist/omgidl.schema.json" }]
+  }
+}

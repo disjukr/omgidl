@@ -1,0 +1,27 @@
+#pragma once
+#define REVISION 2
+#define LIMIT(n) ((n) + \
+                  1)
+#define JOIN(a, b) a ## b
+#define TEXT(x) #x
+#define DATA_HEADER "data.idl"
+#include DATA_HEADER
+
+module BuildInfo {
+#if defined(REVISION) && (REVISION >= 2)
+  const long JOIN(Api, Level) = LIMIT(REVISION);
+#elif REVISION == 1
+  const long ApiLevel = 1;
+#else
+  #error Unsupported revision
+#endif
+#ifdef REVISION
+  const string VersionName = TEXT(release candidate);
+#endif
+#undef REVISION
+#ifndef REVISION
+  #line 200 "generated.idl"
+  const long SourceLine = __LINE__;
+  const string SourceFile = __FILE__;
+#endif
+};

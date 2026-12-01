@@ -1,0 +1,33 @@
+#ifndef GALLERY_COMPONENTS
+#define GALLERY_COMPONENTS
+#include "contracts.idl"
+
+module Samples {
+  abstract eventtype Notice { string describe(); };
+  custom eventtype EncodedNotice { public long code; };
+  eventtype Updated;
+  eventtype Updated { public long serial; };
+  porttype ReaderPort;
+  porttype ReaderPort { provides Reader service; readonly attribute long count; };
+  component Station;
+  component Station supports Named {
+    provides Reader readerRef;
+    uses multiple Reader peers;
+    emits Updated latest;
+    publishes Updated stream;
+    consumes Updated changes;
+    port ReaderPort outgoing;
+    mirrorport ReaderPort incoming;
+  };
+  component RemoteStation : Station {};
+  connector ReaderLink { port ReaderPort source; mirrorport ReaderPort sink; };
+  connector TaggedLink : ReaderLink { attribute string tag; };
+  valuetype StationKey { public long id; };
+  home Stations manages Station primarykey StationKey {
+    factory build(in string label);
+    finder byLabel(in string label);
+  };
+  home RemoteStations : Stations manages RemoteStation primarykey StationKey {};
+};
+
+#endif
