@@ -2,6 +2,9 @@
 members = ["crates/omgidl", "crates/omgidl-wasm"]
 resolver = "3"
 
+[workspace.package]
+license = "MIT OR Apache-2.0"
+
 [profile.release]
 lto = true
 opt-level = "s"

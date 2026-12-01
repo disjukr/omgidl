@@ -38,7 +38,7 @@ run = "node scripts/test-web.mjs"
 description = "Build an installable VSIX"
 depends = ["build"]
 dir = "editors/vscode"
-run = "node ../../node_modules/@vscode/vsce/vsce package --no-dependencies --allow-missing-repository --skip-license -o ../../vscode-omgidl.vsix"
+run = "node ../../node_modules/@vscode/vsce/vsce package --no-dependencies --allow-missing-repository -o ../../vscode-omgidl.vsix"
 
 [tasks."package:js"]
 description = "Pack the JavaScript bindings and WASM into an npm tarball"

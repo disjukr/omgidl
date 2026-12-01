@@ -70,3 +70,7 @@ In Node.js, pass the WASM bytes to `initialize`, for example with `initialize(aw
 ## Language support
 
 The parser handles modules, structures, unions, enumerations, typedefs, constants, collections, interfaces and operations, value types, components, template modules, bit types, and annotations. Go to definition and completion search local scopes and inherited declarations within the translation unit formed by active includes. When an open file includes a header, queries inside the header can use the parent translation unit’s scope. The TextMate grammar distinguishes preprocessor directives and line continuations, declarations and members, types, literals, and escapes. The parser recognizes `import`. The preprocessor loads files through `#include`. The preprocessor supports `__FILE__`, `__LINE__`, `#line`, and `#pragma once`.
+
+## License
+
+All project source code, including tests, examples, and build scripts, is available under either the MIT License or the Apache License, Version 2.0, at your option. See [LICENSE](LICENSE) for both license texts. The VS Code extension icon uses [Microsoft’s Fluent UI Emoji MIT license](editors/vscode/assets/fluentui-emoji-LICENSE.txt).
