@@ -1,7 +1,7 @@
 {
   "name": "vscode-omgidl",
   "license": "MIT OR Apache-2.0",
-  "displayName": "OMG IDL",
+  "displayName": "OMG IDL for VS Code",
   "description": "Syntax highlighting, diagnostics, completion and go to definition for OMG Interface Definition Language.",
   "publisher": "disjukr",
   "icon": "assets/icon.png",

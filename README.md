@@ -26,6 +26,23 @@ Install the generated `vscode-omgidl.vsix` using **Extensions: Install from VSIX
 
 Browse the examples by language feature using the [example index](examples/README.md).
 
+## Publish the VS Code extension
+
+Tag the release commit with `vscode-v<major>.<minor>.<patch>` and push the tag.
+For example, to publish extension version `0.1.1`, run:
+
+```sh
+git tag vscode-v0.1.1
+git push origin vscode-v0.1.1
+```
+
+The workflow sets the extension's package version from the tag in the runner's
+checkout and runs the tests. It builds one VSIX and publishes it to Visual
+Studio Marketplace and Open VSX in separate jobs. Both registries use Trusted
+Publishing for repository `disjukr/omgidl` and workflow `publish-vscode.yml`,
+with the environment field empty. Register the Open VSX policy under the
+`disjukr` namespace for extension `vscode-omgidl`.
+
 ## Workspace configuration
 
 Starting beside the entry IDL file, the extension searches upward to the workspace root for the nearest `omgidl.yaml`. The `modules` list sets the include search order. Quoted includes search the including file’s directory first. Angle-bracket includes start with the first module. Without a configuration file, the workspace folder is the default include root. [Version 1 configuration specification](spec/README.md)
